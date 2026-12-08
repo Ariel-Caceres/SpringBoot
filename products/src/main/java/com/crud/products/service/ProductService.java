@@ -24,4 +24,21 @@ public class ProductService {
     public Product createProduct(Product product) {
         return productRepository.save(product);
     }
+
+    public Product updateProduct(Long id, Product product) {
+        System.out.println("Intentando actualizar producto ID: " + id);
+
+        Product productExist = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+
+        productExist.setName(product.getName());
+        productExist.setPrice(product.getPrice());
+        productExist.setStock(product.getStock());
+
+        return productRepository.save(productExist);
+    }
+
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
+    }
 }
