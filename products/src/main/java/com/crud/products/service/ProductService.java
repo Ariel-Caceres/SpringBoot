@@ -21,7 +21,14 @@ public class ProductService {
         return productRepository.findAll();
     }
 
+    public Product getProductById(Long id) {
+        Product productExist = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+        return productExist;
+    }
+
     public Product createProduct(Product product) {
+
         return productRepository.save(product);
     }
 

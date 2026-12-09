@@ -23,16 +23,15 @@ public class ProductController {
         return productService.listProducts();
     }
 
+    @GetMapping("/{id}")
+    public Product getProductById(@PathVariable Long id) {
+        return productService.getProductById(id);
+    }
+
     @PostMapping
     public Product createProduct(@RequestBody Product product) {
         return productService.createProduct(product);
     }
-
-    // @PutMapping("/{id}")
-    // public String testUpdate(@PathVariable Long id) {
-    // System.out.println("PUT RECIBIDO: " + id);
-    // return "Endpoint PUT funcionando";
-    // }
 
     @PutMapping("/{id}")
     public Product updateProduct(
